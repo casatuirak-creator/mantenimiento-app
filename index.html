@@ -6,6 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Mantenimiento · Tareas de hoy</title>
 <style>
+  button{touch-action:manipulation;cursor:pointer}
+  #err{position:fixed;left:8px;right:8px;top:8px;background:#b71c1c;color:#fff;padding:10px;border-radius:12px;font-size:16px;z-index:99;display:none}
+  #ver{text-align:center;color:#999;font-size:13px;padding:20px}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f3f3f3;color:#111}
   .home{display:flex;flex-direction:column;gap:16px;padding:16px;min-height:100vh;justify-content:center}
@@ -55,6 +58,7 @@
 
 <div id="home" class="home">
   <h1>🔧 ¿Quién eres hoy?</h1>
+  <p style="text-align:center;font-size:18px;margin:0">🔊 Sube el volumen y quita el modo silencio</p>
   <button class="big verde" onclick="elegir('Jardinero (Día)','verde','🟢 JARDINERO')"><span>🌱</span>🟢 JARDINERO<br>(DÍA)</button>
   <button class="big azul" onclick="elegir('Auxiliar Mantenimiento (Día)','azul','🔵 AUX. MANTENIMIENTO')"><span>🛠️</span>🔵 AUXILIAR<br>MANTENIMIENTO (DÍA)</button>
   <button class="big naranja" onclick="elegir('Auxiliar Parqueadero/Mto (Tarde-Noche)','naranja','🟠 PARQUEADERO / NOCHE')"><span>🌙</span>🟠 AUXILIAR<br>PARQUEADERO / NOCHE</button>
@@ -65,6 +69,7 @@
   <div class="bar"><div id="barra"></div></div>
   <p class="prog" id="prog"></p>
   <div id="lista"></div>
+  <div id="ver">v3</div>
 </div>
 
 <div id="mNov" class="modal"><div class="sheet">
@@ -87,6 +92,7 @@
   <button class="btn cancel" onclick="cerrar('mNT')">CANCELAR</button>
 </div></div>
 
+<div id="err"></div>
 <div id="toast"></div>
 
 <script>
@@ -95,6 +101,8 @@ var API = 'https://script.google.com/macros/s/AKfycbyBrXbPeT0SB8gU15KgmgOffiA7hK
 function guardarLocal(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function leerLocal(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function borrarLocal(k){try{localStorage.removeItem(k)}catch(e){}}
+window.onerror=function(m,s,l){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='⚠️ Error: '+m+' (línea '+l+')'}};
+window.addEventListener('unhandledrejection',function(ev){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='⚠️ Error: '+(ev.reason&&ev.reason.message||ev.reason)}});
 var ACTOR = null, COLOR = '', tareas = [], sel = null, fotoData = '';
 var COLORES = {verde:'#0b8a3e', azul:'#1565c0', naranja:'#e65100'};
 var GRUPOS = [
@@ -189,27 +197,34 @@ function btn(h,cls,f){var b=document.createElement('button');b.className='btn '+
 // ---------- voz ----------
 function hablar(t){
   if(!('speechSynthesis' in window)){toast('Este celular no tiene voz');return}
-  speechSynthesis.cancel();
   var txt=(t.etiqueta?'Atención. Esta tarea quedó pendiente de ayer. ':'')+t.actividad+'. '+(t.audio||'');
-  var u=new SpeechSynthesisUtterance(txt);u.lang='es-CO';u.rate=0.9;
-  var vs=speechSynthesis.getVoices().filter(function(v){return /^es/i.test(v.lang)});
-  var v=vs.filter(function(x){return /CO|MX|US|419/i.test(x.lang)})[0]||vs[0];
-  if(v){u.voice=v;u.lang=v.lang}
-  speechSynthesis.speak(u);
+  var u=new SpeechSynthesisUtterance(txt);u.rate=0.9;
+  var es=speechSynthesis.getVoices().filter(function(v){return /^es/i.test(v.lang)});
+  var v=es.filter(function(x){return /MX|US|419|CO/i.test(x.lang)})[0]||es[0];
+  if(v){u.voice=v;u.lang=v.lang}else{u.lang='es-MX'}
+  u.onstart=function(){toast('🔊')};
+  u.onerror=function(e){toast('🔇 '+(e.error||'sin voz'))};
+  var hablarYa=function(){speechSynthesis.resume();speechSynthesis.speak(u)};
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(hablarYa,120)}else{hablarYa()}
 }
 if('speechSynthesis' in window) speechSynthesis.getVoices();
 
 // ---------- reportes ----------
 function guardar(id,estado,motivo,foto,fin){
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:'marcar',id:id,estado:estado,motivo:motivo||'',foto:foto||''})})
-    .then(function(r){return r.json()})
+  var p;
+  if(foto){
+    p=fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'marcar',id:id,estado:estado,motivo:motivo||'',foto:foto})});
+  }else{
+    p=fetch(API+'?action=marcar&id='+encodeURIComponent(id)+'&estado='+encodeURIComponent(estado)+'&motivo='+encodeURIComponent(motivo||''));
+  }
+  p.then(function(r){return r.json()})
     .then(function(r){
       if(!r.ok)throw new Error(r.error);
       var t=tareas.filter(function(x){return x.id===id})[0];
       t.estado=estado;t.nota=motivo||'';pintar();toast(estado==='Hecho'?'✅ Guardado '+r.hora:'Guardado');if(fin)fin();
     })
-    .catch(function(){toast('❌ No se guardó, intenta otra vez')});
+    .catch(function(e){toast('❌ No se guardó: '+(e&&e.message||'sin conexión'))});
 }
 function hecho(t){guardar(t.id,'Hecho','','')}
 function enviarNT(m){var t=sel;cerrar('mNT');guardar(t.id,'No alcanzó el tiempo',m,'')}
