@@ -8,7 +8,7 @@
 <style>
   button{touch-action:manipulation;cursor:pointer}
   #err{position:fixed;left:8px;right:8px;top:8px;background:#b71c1c;color:#fff;padding:10px;border-radius:12px;font-size:16px;z-index:99;display:none}
-  #ver{text-align:center;color:#999;font-size:13px;padding:20px}
+  #ver{text-align:center;color:#999;font-size:13px;padding:20px 20px 110px}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f3f3f3;color:#111}
   .home{display:flex;flex-direction:column;gap:16px;padding:16px;min-height:100vh;justify-content:center}
@@ -17,11 +17,13 @@
   .big span{display:block;font-size:72px}
   .verde{background:#0b8a3e}.azul{background:#1565c0}.naranja{background:#e65100}
   .top{position:sticky;top:0;z-index:5;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
-  .top b{flex:1;font-size:20px}
+  .top b{flex:1;font-size:19px;line-height:1.2}
   .top button{border:0;border-radius:14px;font-size:22px;padding:10px 14px}
+  .fecha{background:#222;color:#fff;text-align:center;font-weight:800;font-size:20px;padding:8px}
   .bar{height:18px;background:#ddd;border-radius:9px;overflow:hidden;margin:10px 14px}
   .bar div{height:100%;background:#2e7d32;width:0;transition:width .4s}
   .prog{text-align:center;font-size:22px;font-weight:700;margin:0 0 6px}
+  .atr{background:#d32f2f;color:#fff;font-weight:800;font-size:20px;text-align:center;padding:12px;margin:8px 12px;border-radius:14px}
   .grupo{font-size:28px;font-weight:800;margin:20px 14px 6px}
   .card{background:#fff;border-radius:22px;margin:10px 12px;padding:14px;box-shadow:0 3px 8px rgba(0,0,0,.15);border-left:12px solid #bbb}
   .card.arr{border-left-color:#d32f2f;background:#fff0ee}
@@ -29,54 +31,113 @@
   .card.nov{border-left-color:#f9a825}
   .card.nt{border-left-color:#c62828}
   .fila{display:flex;align-items:center;gap:12px}
-  .ico{font-size:64px;line-height:1}
-  .tit{font-size:24px;font-weight:800;flex:1}
-  .tag{display:inline-block;background:#d32f2f;color:#fff;border-radius:10px;padding:4px 10px;font-size:18px;font-weight:800;margin-bottom:6px}
+  .ico{font-size:60px;line-height:1}
+  .tit{font-size:23px;font-weight:800;flex:1}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+  .bd{display:inline-block;border-radius:10px;padding:4px 10px;font-size:16px;font-weight:800;color:#fff}
+  .f-Diaria{background:#1565c0}.f-2x_Semana{background:#00838f}.f-Semanal{background:#2e7d32}
+  .f-Quincenal{background:#6a1b9a}.f-Mensual{background:#ef6c00}.ev{background:#555}
+  .aviso{background:#d32f2f;color:#fff;border-radius:10px;padding:8px 10px;font-size:17px;font-weight:800;margin-top:8px}
   .ref{width:100%;max-height:200px;object-fit:cover;border-radius:14px;margin-top:10px}
-  .info{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:20px}
+  .info{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:19px;flex-wrap:wrap}
   .btn{border:0;border-radius:18px;font-weight:800;font-size:20px;padding:16px 2px;color:#fff;flex:1;min-width:0}
   .acc .btn{font-size:16px;letter-spacing:-0.3px}
   .listen{background:#6a1b9a;width:100%;margin-top:10px;font-size:26px;padding:16px}
   .acc{display:flex;gap:8px;margin-top:10px}
   .hecho{background:#2e7d32}.nov-b{background:#f9a825;color:#222}.nt-b{background:#c62828}
-  .estado{font-size:22px;font-weight:800;margin-top:10px;text-align:center}
+  .estado{font-size:20px;font-weight:800;margin-top:10px;text-align:center}
+  .lock{background:#ddd;color:#444;border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:18px;margin-top:10px}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;z-index:20}
   .modal.on{display:flex}
-  .sheet{background:#fff;border-radius:28px 28px 0 0;padding:18px;width:100%;max-height:92vh;overflow:auto}
-  .sheet h2{margin:0 0 12px;font-size:26px}
-  .mot{display:block;width:100%;margin:8px 0;font-size:24px;padding:20px;border-radius:18px;border:3px solid #c62828;background:#fff;font-weight:700}
-  textarea{width:100%;font-size:22px;border-radius:14px;border:2px solid #999;padding:10px;min-height:90px}
-  .foto{display:block;width:100%;font-size:26px;padding:22px;border-radius:18px;background:#f9a825;text-align:center;font-weight:800;margin:10px 0}
+  .sheet{background:#fff;border-radius:28px 28px 0 0;padding:18px;width:100%;max-height:94vh;overflow:auto}
+  .sheet h2{margin:0 0 6px;font-size:25px}
+  .sub{font-size:18px;color:#444;margin:0 0 10px}
+  .mot{display:block;width:100%;margin:8px 0;font-size:23px;padding:18px;border-radius:18px;border:3px solid #c62828;background:#fff;font-weight:700}
+  textarea,input[type=text],input[type=number]{width:100%;font-size:22px;border-radius:14px;border:2px solid #999;padding:10px}
+  textarea{min-height:90px}
+  .foto{display:block;width:100%;font-size:24px;padding:18px;border-radius:18px;background:#f9a825;text-align:center;font-weight:800;margin:10px 0}
   .foto input{display:none}
-  #prev{width:100%;border-radius:14px;margin-top:8px;display:none}
+  .prev{width:100%;border-radius:14px;margin-top:8px;display:none}
   .cancel{background:#777;margin-top:8px;width:100%}
   .vacio{text-align:center;font-size:26px;padding:40px}
-  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:16px 26px;border-radius:30px;font-size:24px;display:none;z-index:30}
+  #toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:#222;color:#fff;padding:14px 22px;border-radius:30px;font-size:21px;display:none;z-index:30;max-width:92%;text-align:center}
+  .datos{display:flex;gap:8px}
+  .datos label{flex:1;font-weight:800;font-size:18px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+  .hab{border:3px solid #999;border-radius:14px;padding:8px 2px;text-align:center;font-weight:800;font-size:24px;background:#fff}
+  .hab small{display:block;font-size:13px;font-weight:700}
+  .hab.v{background:#c8e6c9}.hab.a{background:#fff3c4}.hab.r{background:#ffcdd2}
+  .hab.sel{border-color:#1565c0;background:#1565c0;color:#fff;outline:3px solid #1565c0}
+  .mic{background:#1565c0;color:#fff;width:100%;margin-top:8px;font-size:22px}
+  .rec{background:#c62828}
+  #nombre{font-size:30px;text-align:center;margin:12px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chip{border:3px solid #1565c0;color:#1565c0;background:#fff;border-radius:22px;padding:10px 18px;font-size:22px;font-weight:800}
+  .pie{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 12px;box-shadow:0 -3px 10px rgba(0,0,0,.2);z-index:6;display:none}
+  .pie .btn{width:100%;background:#37474f;font-size:22px}
 </style>
 </head>
 <body>
 
 <div id="home" class="home">
-  <h1>🔧 ¿Quién eres hoy?</h1>
+  <h1>🔧 ¿Qué turno haces hoy?</h1>
   <p style="text-align:center;font-size:18px;margin:0">🔊 Sube el volumen y quita el modo silencio</p>
-  <button class="big verde" onclick="elegir('Jardinero (Día)','verde','🟢 JARDINERO')"><span>🌱</span>🟢 JARDINERO<br>(DÍA)</button>
-  <button class="big azul" onclick="elegir('Auxiliar Mantenimiento (Día)','azul','🔵 AUX. MANTENIMIENTO')"><span>🛠️</span>🔵 AUXILIAR<br>MANTENIMIENTO (DÍA)</button>
-  <button class="big naranja" onclick="elegir('Auxiliar Parqueadero/Mto (Tarde-Noche)','naranja','🟠 PARQUEADERO / NOCHE')"><span>🌙</span>🟠 AUXILIAR<br>PARQUEADERO / NOCHE</button>
+  <button class="big verde" onclick="elegirTurno('Jardinero (Día)','verde','🟢 JARDINERO')"><span>🌱</span>🟢 JARDINERO<br>(DÍA)</button>
+  <button class="big azul" onclick="elegirTurno('Auxiliar Mantenimiento (Día)','azul','🔵 AUX. MANTENIMIENTO')"><span>🛠️</span>🔵 AUXILIAR<br>MANTENIMIENTO (DÍA)</button>
+  <button class="big naranja" onclick="elegirTurno('Auxiliar Parqueadero/Mto (Tarde-Noche)','naranja','🟠 PARQUEADERO / NOCHE')"><span>🌙</span>🟠 AUXILIAR<br>PARQUEADERO / NOCHE</button>
+</div>
+
+<div id="quien" style="display:none">
+  <div id="qtop" class="top"><b id="qtit"></b><button onclick="volverTurno()">⬅️</button></div>
+  <div style="padding:16px">
+    <h1 style="font-size:30px;margin:0;text-align:center">👤 ¿Cómo te llamas?</h1>
+    <input id="nombre" type="text" autocomplete="off" placeholder="Tu nombre">
+    <button class="btn mic" onclick="dictar('nombre',this)">🎤 DECIR MI NOMBRE</button>
+    <div id="chips" class="chips"></div>
+    <button class="btn hecho" style="width:100%;margin-top:16px;font-size:28px;padding:22px" onclick="entrar()">▶ ENTRAR</button>
+  </div>
 </div>
 
 <div id="app" style="display:none">
-  <div id="top" class="top"><b id="quien"></b><button onclick="recargar()">🔄</button><button onclick="volver()">👤</button></div>
+  <div id="top" class="top"><b id="quienes"></b><button onclick="recargar()">🔄</button><button onclick="cambiarPersona()">👤</button></div>
+  <div class="fecha" id="fecha"></div>
   <div class="bar"><div id="barra"></div></div>
   <p class="prog" id="prog"></p>
+  <div id="atr"></div>
   <div id="lista"></div>
-  <div id="ver">v3</div>
+  <div id="ver">v4</div>
 </div>
+<div class="pie" id="pie"><button class="btn" onclick="abrirOtra()">➕ HICE OTRA TAREA (no estaba en la lista)</button></div>
+
+<div id="mHecho" class="modal"><div class="sheet">
+  <h2>✅ ¿Terminaste?</h2>
+  <p class="sub" id="hTit"></p>
+  <div id="secFoto" style="display:none">
+    <label class="foto">📷 FOTO DE COMPROBACIÓN (obligatoria)<input id="fHecho" type="file" accept="image/*" capture="environment" onchange="verFoto(this,'pHecho','h')"></label>
+    <img id="pHecho" class="prev">
+  </div>
+  <div id="secDato" style="display:none">
+    <p class="sub">🔢 Escribe lo que midió el equipo:</p>
+    <div class="datos">
+      <label>🧪 PH<input id="dPh" type="number" inputmode="decimal" step="any"></label>
+      <label>🧴 CLORO<input id="dCl" type="number" inputmode="decimal" step="any"></label>
+      <label>🧂 SAL<input id="dSal" type="number" inputmode="decimal" step="any"></label>
+    </div>
+  </div>
+  <div id="secHab" style="display:none">
+    <p class="sub">🛏️ Toca las habitaciones que revisaste. 🔴 hace mucho · 🟡 algunos días · 🟢 reciente</p>
+    <div id="gridHab" class="grid"></div>
+  </div>
+  <button class="btn hecho" style="width:100%;font-size:26px;padding:20px" onclick="confirmarHecho()">👍 SÍ, LISTO</button>
+  <button class="btn cancel" onclick="cerrar('mHecho')">CANCELAR</button>
+</div></div>
 
 <div id="mNov" class="modal"><div class="sheet">
   <h2>⚠️ NOVEDAD</h2>
-  <label class="foto">📷 TOMAR FOTO<input id="fNov" type="file" accept="image/*" capture="environment" onchange="verFoto(this)"></label>
-  <img id="prev">
+  <label class="foto">📷 TOMAR FOTO<input id="fNov" type="file" accept="image/*" capture="environment" onchange="verFoto(this,'pNov','n')"></label>
+  <img id="pNov" class="prev">
   <textarea id="nota" placeholder="Nota rápida (opcional)"></textarea>
+  <button class="btn mic" onclick="dictar('nota',this)">🎤 DICTAR CON LA VOZ</button>
   <div class="acc"><button class="btn hecho" onclick="enviarNov()">✅ ENVIAR</button></div>
   <button class="btn cancel" onclick="cerrar('mNov')">CANCELAR</button>
 </div></div>
@@ -92,148 +153,235 @@
   <button class="btn cancel" onclick="cerrar('mNT')">CANCELAR</button>
 </div></div>
 
+<div id="mOtra" class="modal"><div class="sheet">
+  <h2>➕ Hice otra tarea</h2>
+  <p class="sub">Cuéntanos qué hiciste que no estaba en la lista. Puedes hablar, escribir o mandar foto.</p>
+  <button id="bRec" class="btn mic rec" onclick="grabar()">🎙️ GRABAR MENSAJE DE VOZ</button>
+  <audio id="audPrev" controls style="width:100%;margin-top:8px;display:none"></audio>
+  <textarea id="otraTxt" placeholder="Escribe aquí (opcional)" style="margin-top:10px"></textarea>
+  <button class="btn mic" onclick="dictar('otraTxt',this)">🎤 DICTAR CON LA VOZ</button>
+  <label class="foto">📷 AGREGAR FOTO<input id="fOtra" type="file" accept="image/*" capture="environment" onchange="verFoto(this,'pOtra','o')"></label>
+  <img id="pOtra" class="prev">
+  <button class="btn hecho" style="width:100%;font-size:24px;padding:18px" onclick="enviarOtra()">✅ ENVIAR</button>
+  <button class="btn cancel" onclick="cerrar('mOtra')">CANCELAR</button>
+</div></div>
+
 <div id="err"></div>
 <div id="toast"></div>
 
 <script>
+window.onerror=function(m,s,l){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='⚠️ Error: '+m+' (línea '+l+')'}};
+window.addEventListener('unhandledrejection',function(ev){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='⚠️ Error: '+(ev.reason&&ev.reason.message||ev.reason)}});
+
 // URL de la Web App de Apps Script (termina en /exec)
 var API = 'https://script.google.com/macros/s/AKfycbyBrXbPeT0SB8gU15KgmgOffiA7hKtqVlKmHCmRTWIcXOE-Lr1xNfv13983xahP_p23Yw/exec';
 function guardarLocal(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function leerLocal(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function borrarLocal(k){try{localStorage.removeItem(k)}catch(e){}}
-window.onerror=function(m,s,l){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='⚠️ Error: '+m+' (línea '+l+')'}};
-window.addEventListener('unhandledrejection',function(ev){var e=document.getElementById('err');if(e){e.style.display='block';e.textContent='⚠️ Error: '+(ev.reason&&ev.reason.message||ev.reason)}});
-var ACTOR = null, COLOR = '', tareas = [], sel = null, fotoData = '';
-var COLORES = {verde:'#0b8a3e', azul:'#1565c0', naranja:'#e65100'};
-var GRUPOS = [
-  ['arr','🚨 ¡PRIMERO!'], ['0','⭐ SIEMPRE'], ['m','🌅 MAÑANA'], ['3','☀️ MEDIODÍA'], ['4','🌇 TARDE'], ['5','🌙 NOCHE']
-];
-var HORA = {'01':7,'02':9,'03':11,'04':15,'05':20,'00':null};
 
-function grupoDe(t){
-  if (t.etiqueta) return 'arr';
-  var f = t.franja.slice(0,2);
-  return f==='00'?'0': (f==='01'||f==='02')?'m': String(Number(f));
-}
+var ACTOR=null, COLOR='', TITULO='', NOMBRE='', FECHA='', tareas=[], sel=null;
+var fotos={h:'',n:'',o:''}, audioData='', audioExt='m4a', habSel=[];
+var COLORES={verde:'#0b8a3e',azul:'#1565c0',naranja:'#e65100'};
+var FREC={Diaria:'📆 DIARIA','2x_Semana':'📆 2 VECES POR SEMANA',Semanal:'📆 SEMANAL',Quincenal:'📆 QUINCENAL',Mensual:'📆 MENSUAL'};
+var EVT={Foto:'📷 con foto',Dato:'🔢 con datos',Habitacion:'🛏️ por habitación'};
+
 function $(id){return document.getElementById(id)}
-function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2200)}
+function toast(m,ms){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},ms||2600)}
 function cerrar(id){$(id).classList.remove('on')}
+function abrirM(id){$(id).classList.add('on')}
+function hoyLocal(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 
-function elegir(a,c,titulo){
-  ACTOR=a; COLOR=c;
-  guardarLocal('mto_actor', JSON.stringify([a,c,titulo]));
-  abrir(titulo);
+// ---------- hora en 12 h ----------
+function aMin(s){var m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?Number(m[1])*60+Number(m[2]):-1}
+function h12(s){
+  var m=aMin(s);if(m<0)return '';
+  var h=Math.floor(m/60),mi=m%60,suf=h<12?'a. m.':'p. m.';h=h%12;if(h===0)h=12;
+  return h+':'+(mi<10?'0':'')+mi+' '+suf;
 }
-function abrir(titulo){
-  $('home').style.display='none'; $('app').style.display='block';
-  $('top').style.background = COLORES[COLOR];
-  $('quien').textContent = titulo;
+function reloj(inicio){
+  var m=aMin(inicio);
+  if(m<0)return '<span style="font-size:34px">♾️</span>';
+  var h=Math.floor(m/60),mi=m%60;
+  var ah=(h%12)*30+mi*0.5, am=mi*6;
+  return '<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fff" stroke="#333" stroke-width="3"/>'+
+    '<line x1="23" y1="23" x2="23" y2="7" stroke="#333" stroke-width="2.5" stroke-linecap="round" transform="rotate('+am+' 23 23)"/>'+
+    '<line x1="23" y1="23" x2="23" y2="12" stroke="#d32f2f" stroke-width="4" stroke-linecap="round" transform="rotate('+ah+' 23 23)"/></svg>';
+}
+
+// ---------- sesión diaria ----------
+function elegirTurno(a,c,t){
+  ACTOR=a;COLOR=c;TITULO=t;
+  $('home').style.display='none';$('quien').style.display='block';
+  $('qtop').style.background=COLORES[c];$('qtit').textContent=t;
+  $('nombre').value='';
+  var recientes=[];try{recientes=JSON.parse(leerLocal('mto_nombres')||'[]')}catch(e){}
+  pintarChips(recientes);
+  fetch(API+'?action=personal').then(function(r){return r.json()}).then(function(r){
+    if(r.ok){var todos=r.nombres.slice();recientes.forEach(function(n){if(todos.indexOf(n)<0)todos.push(n)});pintarChips(todos)}
+  }).catch(function(){});
+}
+function pintarChips(l){
+  var c=$('chips');c.innerHTML='';
+  l.forEach(function(n){
+    var b=document.createElement('button');b.className='chip';b.textContent=n;
+    b.onclick=function(){$('nombre').value=n};c.appendChild(b);
+  });
+}
+function volverTurno(){$('quien').style.display='none';$('home').style.display='flex'}
+function entrar(){
+  var n=$('nombre').value.trim();
+  if(n.length<2){toast('Escribe o di tu nombre');return}
+  fetch(API+'?action=login&actor='+encodeURIComponent(ACTOR)+'&nombre='+encodeURIComponent(n))
+    .then(function(r){return r.json()})
+    .then(function(r){
+      if(!r.ok)throw new Error(r.error);
+      NOMBRE=r.nombre;
+      guardarLocal('mto_sesion',JSON.stringify({dia:hoyLocal(),actor:ACTOR,color:COLOR,titulo:TITULO,nombre:NOMBRE}));
+      var rec=[];try{rec=JSON.parse(leerLocal('mto_nombres')||'[]')}catch(e){}
+      if(rec.indexOf(NOMBRE)<0){rec.push(NOMBRE);guardarLocal('mto_nombres',JSON.stringify(rec))}
+      abrir();
+    })
+    .catch(function(e){toast('❌ No se pudo entrar: '+(e&&e.message||'sin conexión'))});
+}
+function abrir(){
+  $('home').style.display='none';$('quien').style.display='none';$('app').style.display='block';$('pie').style.display='block';
+  $('top').style.background=COLORES[COLOR];
+  $('quienes').innerHTML=TITULO+'<br><span style="font-weight:600;font-size:16px">👤 '+NOMBRE+'</span>';
   recargar();
 }
-function volver(){ borrarLocal('mto_actor'); location.reload(); }
+function cambiarPersona(){borrarLocal('mto_sesion');location.reload()}
+
+// ---------- cargar y pintar ----------
 function recargar(){
   $('lista').innerHTML='<p class="vacio">⏳ Cargando…</p>';
   fetch(API+'?action=tareas&actor='+encodeURIComponent(ACTOR))
     .then(function(r){return r.json()})
-    .then(function(r){if(!r.ok)throw new Error(r.error);tareas=r.tareas;pintar()})
+    .then(function(r){
+      if(!r.ok)throw new Error(r.error);
+      tareas=r.tareas;FECHA=r.fecha;pintar();
+    })
     .catch(function(){$('lista').innerHTML='<p class="vacio">❌ Sin conexión. Toca 🔄</p>'});
 }
-
-function reloj(franja){
-  var h = HORA[franja.slice(0,2)];
-  if (h===null) return '<span style="font-size:34px">♾️</span>';
-  var ang = (h%12)*30;
-  return '<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#fff" stroke="#333" stroke-width="3"/>'+
-    '<line x1="23" y1="23" x2="23" y2="6" stroke="#333" stroke-width="3" stroke-linecap="round"/>'+
-    '<line x1="23" y1="23" x2="23" y2="11" stroke="#d32f2f" stroke-width="4" stroke-linecap="round" transform="rotate('+ang+' 23 23)"/></svg>'+
-    '<b style="font-size:22px">'+h+(h<12?' am':' pm')+'</b>';
+function fechaLarga(){
+  var p=FECHA.split('-');if(p.length<3)return '';
+  var d=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  try{return d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()}catch(e){return FECHA}
 }
+function grupoDe(t){
+  if(t.etiqueta)return 'arr';
+  if(t.continua||aMin(t.inicio)<0)return 'sie';
+  var m=aMin(t.inicio);
+  return m<720?'man':m<900?'med':m<1140?'tar':'noc';
+}
+var GRUPOS=[['arr','🚨 ATRASADAS · HAZLAS PRIMERO'],['sie','⭐ TODO EL TURNO'],['man','🌅 MAÑANA'],['med','☀️ MEDIODÍA'],['tar','🌇 TARDE'],['noc','🌙 NOCHE']];
 
 function pintar(){
-  var cont = $('lista'); cont.innerHTML='';
-  var hechas = tareas.filter(function(t){return t.estado!=='Pendiente'}).length;
-  $('barra').style.width = tareas.length? (100*hechas/tareas.length)+'%':'0';
-  $('prog').textContent = hechas+' de '+tareas.length+' listas '+(tareas.length&&hechas===tareas.length?'🎉':'');
+  var cont=$('lista');cont.innerHTML='';
+  $('fecha').textContent='📅 '+fechaLarga();
+  var hechas=tareas.filter(function(t){return t.estado!=='Pendiente'}).length;
+  $('barra').style.width=tareas.length?(100*hechas/tareas.length)+'%':'0';
+  $('prog').textContent=hechas+' de '+tareas.length+' listas '+(tareas.length&&hechas===tareas.length?'🎉':'');
+  var nAtr=tareas.filter(function(t){return t.etiqueta&&t.estado==='Pendiente'}).length;
+  $('atr').innerHTML=nAtr?'<div class="atr">🚨 TIENES '+nAtr+' TAREA'+(nAtr>1?'S':'')+' ATRASADA'+(nAtr>1?'S':'')+' DE DÍAS ANTERIORES</div>':'';
   if(!tareas.length){cont.innerHTML='<p class="vacio">🎉 Hoy no tienes tareas</p>';return}
   GRUPOS.forEach(function(g){
-    var l = tareas.filter(function(t){return grupoDe(t)===g[0]});
-    if(!l.length) return;
+    var l=tareas.filter(function(t){return grupoDe(t)===g[0]}).sort(function(a,b){return aMin(a.inicio)-aMin(b.inicio)});
+    if(!l.length)return;
     var h=document.createElement('div');h.className='grupo';h.textContent=g[1];cont.appendChild(h);
     l.forEach(function(t){cont.appendChild(tarjeta(t))});
   });
 }
 
+function candado(t){
+  if(!t.continua||!t.desbloqueo)return '';
+  var d=new Date(),ahora=d.getHours()*60+d.getMinutes();
+  return ahora<aMin(t.desbloqueo)?h12(t.desbloqueo):'';
+}
+
 function tarjeta(t){
   var c=document.createElement('div');
-  var cls='card'; if(t.etiqueta) cls+=' arr';
-  if(t.estado==='Hecho') cls+=' ok'; else if(t.estado==='Novedad') cls+=' nov'; else if(t.estado==='No alcanzó el tiempo') cls+=' nt';
+  var cls='card';if(t.etiqueta)cls+=' arr';
+  if(t.estado==='Hecho')cls+=' ok';else if(t.estado==='Novedad')cls+=' nov';else if(t.estado==='No alcanzó el tiempo')cls+=' nt';
   c.className=cls;
   var top=document.createElement('div');top.className='fila';
   var ico=document.createElement('div');ico.className='ico';ico.textContent=t.icono||'🔧';
   var col=document.createElement('div');col.style.flex='1';
-  if(t.etiqueta){var tg=document.createElement('div');tg.className='tag';tg.textContent=t.etiqueta;col.appendChild(tg)}
   var ti=document.createElement('div');ti.className='tit';ti.textContent=t.actividad;col.appendChild(ti);
   top.appendChild(ico);top.appendChild(col);c.appendChild(top);
+
+  var bs=document.createElement('div');bs.className='badges';
+  if(FREC[t.frecuencia]){var b1=document.createElement('span');b1.className='bd f-'+t.frecuencia;b1.textContent=FREC[t.frecuencia];bs.appendChild(b1)}
+  var evt=t.fotoObl?EVT.Foto:EVT[t.evidencia];
+  if(evt){var b2=document.createElement('span');b2.className='bd ev';b2.textContent=evt;bs.appendChild(b2)}
+  c.appendChild(bs);
+
+  if(t.aviso){var av=document.createElement('div');av.className='aviso';av.textContent=t.aviso;c.appendChild(av)}
   if(t.foto){var im=document.createElement('img');im.className='ref';im.src=t.foto;im.onerror=function(){im.remove()};c.appendChild(im)}
+
   var inf=document.createElement('div');inf.className='info';
-  inf.innerHTML=reloj(t.franja)+(t.min?' <span>⏱ '+t.min+' min</span>':'');c.appendChild(inf);
+  var horaTxt=t.inicio?('<b>'+h12(t.inicio)+'</b>'+(t.fin&&t.min?' a '+h12(t.fin):'')):'<b>Todo el turno</b>';
+  inf.innerHTML=reloj(t.inicio)+'<span>'+horaTxt+'</span>'+(t.min?'<span>⏱ '+t.min+' min</span>':'');
+  c.appendChild(inf);
+
   var l=document.createElement('button');l.className='btn listen';l.textContent='🔊 ESCUCHAR';
   l.onclick=function(){hablar(t)};c.appendChild(l);
+
   if(t.estado==='Pendiente'){
-    var a=document.createElement('div');a.className='acc';
-    a.appendChild(btn('✅<br>HECHO','hecho',function(){hecho(t)}));
-    a.appendChild(btn('⚠️<br>NOVEDAD','nov-b',function(){sel=t;fotoData='';$('prev').style.display='none';$('nota').value='';$('fNov').value='';$('mNov').classList.add('on')}));
-    a.appendChild(btn('⏱️<br>NO DIO<br>EL TIEMPO','nt-b',function(){sel=t;$('mNT').classList.add('on')}));
-    c.appendChild(a);
-  } else {
+    var lk=candado(t);
+    if(lk){
+      var k=document.createElement('div');k.className='lock';k.textContent='🔒 Esta tarea dura todo el turno. Se cierra desde las '+lk;c.appendChild(k);
+      var a2=document.createElement('div');a2.className='acc';
+      a2.appendChild(btn('⚠️<br>NOVEDAD','nov-b',function(){abrirNov(t)}));
+      c.appendChild(a2);
+    }else{
+      var a=document.createElement('div');a.className='acc';
+      a.appendChild(btn('✅<br>HECHO','hecho',function(){abrirHecho(t)}));
+      a.appendChild(btn('⚠️<br>NOVEDAD','nov-b',function(){abrirNov(t)}));
+      a.appendChild(btn('⏱️<br>NO DIO<br>EL TIEMPO','nt-b',function(){sel=t;abrirM('mNT')}));
+      c.appendChild(a);
+    }
+  }else{
     var e=document.createElement('div');e.className='estado';
     e.textContent=({'Hecho':'✅ HECHO','Novedad':'⚠️ NOVEDAD ENVIADA','No alcanzó el tiempo':'⏱️ PASA PARA MAÑANA'})[t.estado]||t.estado;
+    if(t.por&&t.estado!=='No alcanzó el tiempo')e.textContent+=' · '+t.por;
     c.appendChild(e);
   }
   return c;
 }
 function btn(h,cls,f){var b=document.createElement('button');b.className='btn '+cls;b.innerHTML=h;b.onclick=f;return b}
 
-// ---------- voz ----------
+// ---------- voz: escuchar ----------
 function hablar(t){
   if(!('speechSynthesis' in window)){toast('Este celular no tiene voz');return}
-  var txt=(t.etiqueta?'Atención. Esta tarea quedó pendiente de ayer. ':'')+t.actividad+'. '+(t.audio||'');
+  var txt=(t.etiqueta?'Atención. Esta tarea está atrasada. ':'')+t.actividad+'. '+(t.audio||'');
   var u=new SpeechSynthesisUtterance(txt);u.rate=0.9;
   var es=speechSynthesis.getVoices().filter(function(v){return /^es/i.test(v.lang)});
   var v=es.filter(function(x){return /MX|US|419|CO/i.test(x.lang)})[0]||es[0];
   if(v){u.voice=v;u.lang=v.lang}else{u.lang='es-MX'}
   u.onstart=function(){toast('🔊')};
   u.onerror=function(e){toast('🔇 '+(e.error||'sin voz'))};
-  var hablarYa=function(){speechSynthesis.resume();speechSynthesis.speak(u)};
-  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(hablarYa,120)}else{hablarYa()}
+  var ya=function(){speechSynthesis.resume();speechSynthesis.speak(u)};
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(ya,120)}else{ya()}
 }
-if('speechSynthesis' in window) speechSynthesis.getVoices();
+if('speechSynthesis' in window)speechSynthesis.getVoices();
 
-// ---------- reportes ----------
-function guardar(id,estado,motivo,foto,fin){
-  var p;
-  if(foto){
-    p=fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action:'marcar',id:id,estado:estado,motivo:motivo||'',foto:foto})});
-  }else{
-    p=fetch(API+'?action=marcar&id='+encodeURIComponent(id)+'&estado='+encodeURIComponent(estado)+'&motivo='+encodeURIComponent(motivo||''));
-  }
-  p.then(function(r){return r.json()})
-    .then(function(r){
-      if(!r.ok)throw new Error(r.error);
-      var t=tareas.filter(function(x){return x.id===id})[0];
-      t.estado=estado;t.nota=motivo||'';pintar();toast(estado==='Hecho'?'✅ Guardado '+r.hora:'Guardado');if(fin)fin();
-    })
-    .catch(function(e){toast('❌ No se guardó: '+(e&&e.message||'sin conexión'))});
+// ---------- voz: dictar ----------
+function dictar(idCampo,boton){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Este celular no entiende la voz: escribe');return}
+  var rec=new SR();rec.lang='es-CO';rec.interimResults=false;rec.maxAlternatives=1;
+  var txt0=boton.textContent;boton.textContent='🎤 TE ESCUCHO…';
+  rec.onresult=function(ev){
+    var t=ev.results[0][0].transcript;var c=$(idCampo);
+    c.value=(c.value?c.value+' ':'')+t;
+  };
+  rec.onerror=function(ev){toast('🎤 No te escuché ('+(ev.error||'error')+')')};
+  rec.onend=function(){boton.textContent=txt0};
+  try{rec.start()}catch(e){boton.textContent=txt0;toast('🎤 No se pudo iniciar')}
 }
-function hecho(t){guardar(t.id,'Hecho','','')}
-function enviarNT(m){var t=sel;cerrar('mNT');guardar(t.id,'No alcanzó el tiempo',m,'')}
-function enviarNov(){
-  var t=sel,n=$('nota').value.trim();
-  if(!fotoData&&!n){toast('Toma una foto o escribe algo');return}
-  cerrar('mNov');guardar(t.id,'Novedad',n,fotoData);
-}
-function verFoto(inp){
+
+// ---------- fotos ----------
+function verFoto(inp,idPrev,clave){
   var f=inp.files[0];if(!f)return;
   var r=new FileReader();
   r.onload=function(){
@@ -242,16 +390,131 @@ function verFoto(inp){
       var s=Math.min(1,1000/Math.max(im.width,im.height));
       var cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;
       cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-      fotoData=cv.toDataURL('image/jpeg',0.7);
-      $('prev').src=fotoData;$('prev').style.display='block';
+      fotos[clave]=cv.toDataURL('image/jpeg',0.7);
+      $(idPrev).src=fotos[clave];$(idPrev).style.display='block';
     };im.src=r.result;
   };r.readAsDataURL(f);
 }
 
-// recordar el actor en este celular
+// ---------- enviar al servidor ----------
+function enviar(datos,esPost){
+  datos.nombre=NOMBRE;datos.actor=ACTOR;
+  if(esPost){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(datos)}).then(function(r){return r.json()});
+  }
+  var q=[];for(var k in datos){if(datos[k]!==undefined&&datos[k]!=='')q.push(k+'='+encodeURIComponent(datos[k]))}
+  return fetch(API+'?'+q.join('&')).then(function(r){return r.json()});
+}
+function guardar(t,estado,motivo,evidencia,foto){
+  var d={action:'marcar',id:t.id,estado:estado,motivo:motivo||'',evidencia:evidencia||''};
+  if(foto)d.foto=foto;
+  return enviar(d,!!foto).then(function(r){
+    if(!r.ok)throw new Error(r.error);
+    t.estado=estado;t.por=NOMBRE;t.nota=motivo||'';pintar();
+    toast(estado==='Hecho'?'✅ Guardado':'Guardado');
+  }).catch(function(e){toast('❌ '+(e&&e.message||'No se guardó'),4000)});
+}
+
+// ---------- HECHO con comprobación ----------
+function abrirHecho(t){
+  sel=t;fotos.h='';$('pHecho').style.display='none';$('fHecho').value='';
+  $('hTit').textContent=t.actividad;
+  var pideFoto=t.fotoObl||t.evidencia==='Foto';
+  $('secFoto').style.display=pideFoto?'block':'none';
+  $('secDato').style.display=t.evidencia==='Dato'?'block':'none';
+  $('secHab').style.display=t.evidencia==='Habitacion'?'block':'none';
+  $('dPh').value='';$('dCl').value='';$('dSal').value='';
+  if(t.evidencia==='Habitacion')cargarHab();
+  abrirM('mHecho');
+}
+function cargarHab(){
+  var g=$('gridHab');g.innerHTML='<p>⏳</p>';habSel=[];
+  fetch(API+'?action=habitaciones').then(function(r){return r.json()}).then(function(r){
+    if(!r.ok)throw new Error(r.error);
+    habSel=r.sugeridas.slice();g.innerHTML='';
+    r.habitaciones.forEach(function(h){
+      var b=document.createElement('button');
+      var cl=h.dias===null?'r':h.dias>7?'r':h.dias>3?'a':'v';
+      b.className='hab '+cl+(habSel.indexOf(h.n)>=0?' sel':'');
+      b.innerHTML=h.n+'<small>'+(h.dias===null?'nunca':h.dias===0?'hoy':'hace '+h.dias+' d')+'</small>';
+      b.onclick=function(){
+        var i=habSel.indexOf(h.n);
+        if(i>=0){habSel.splice(i,1);b.classList.remove('sel')}else{habSel.push(h.n);b.classList.add('sel')}
+      };
+      g.appendChild(b);
+    });
+    toast('🛏️ Hoy toca: '+r.sugeridas.join(', '),4000);
+  }).catch(function(){g.innerHTML='<p>❌ No cargaron las habitaciones</p>'});
+}
+function confirmarHecho(){
+  var t=sel,ev='';
+  if(t.fotoObl||t.evidencia==='Foto'){if(!fotos.h){toast('📷 Falta la foto de comprobación');return}}
+  if(t.evidencia==='Dato'){
+    var ph=$('dPh').value.trim(),cl=$('dCl').value.trim(),sa=$('dSal').value.trim();
+    if(!ph||!cl){toast('🔢 Escribe al menos el PH y el cloro');return}
+    ev='pH '+ph+' · Cl '+cl+(sa?' · Sal '+sa:'');
+  }
+  if(t.evidencia==='Habitacion'){
+    if(!habSel.length){toast('🛏️ Toca las habitaciones que revisaste');return}
+    habSel.sort(function(a,b){return a-b});ev='Habitaciones: '+habSel.join(', ');
+  }
+  cerrar('mHecho');
+  guardar(t,'Hecho','',ev,fotos.h);
+}
+
+// ---------- NOVEDAD / NO DIO TIEMPO ----------
+function abrirNov(t){sel=t;fotos.n='';$('pNov').style.display='none';$('nota').value='';$('fNov').value='';abrirM('mNov')}
+function enviarNov(){
+  var t=sel,n=$('nota').value.trim();
+  if(!fotos.n&&!n){toast('Toma una foto o escribe/dicta algo');return}
+  cerrar('mNov');guardar(t,'Novedad',n,'',fotos.n);
+}
+function enviarNT(m){var t=sel;cerrar('mNT');guardar(t,'No alcanzó el tiempo',m,'','')}
+
+// ---------- OTRA TAREA (no prevista) ----------
+var mr=null,chunks=[],tiempoRec=null;
+function abrirOtra(){
+  fotos.o='';audioData='';$('pOtra').style.display='none';$('fOtra').value='';$('otraTxt').value='';
+  $('audPrev').style.display='none';$('bRec').textContent='🎙️ GRABAR MENSAJE DE VOZ';abrirM('mOtra');
+}
+function grabar(){
+  var b=$('bRec');
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  if(!(navigator.mediaDevices&&window.MediaRecorder)){toast('Este celular no graba: usa 🎤 DICTAR');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var mime=MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':(MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'');
+    mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    audioExt=/mp4/.test(mr.mimeType)?'m4a':/webm/.test(mr.mimeType)?'webm':'m4a';
+    chunks=[];var seg=0;
+    mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    mr.onstop=function(){
+      clearInterval(tiempoRec);stream.getTracks().forEach(function(t){t.stop()});
+      var blob=new Blob(chunks,{type:mr.mimeType||'audio/mp4'});
+      var fr=new FileReader();fr.onload=function(){audioData=fr.result;$('audPrev').src=URL.createObjectURL(blob);$('audPrev').style.display='block'};
+      fr.readAsDataURL(blob);b.textContent='🎙️ GRABAR DE NUEVO';
+    };
+    mr.start();b.textContent='⏹️ PARAR (0:00)';
+    tiempoRec=setInterval(function(){seg++;b.textContent='⏹️ PARAR ('+Math.floor(seg/60)+':'+('0'+seg%60).slice(-2)+')';if(seg>=60)mr.stop()},1000);
+  }).catch(function(){toast('🎙️ Permite el micrófono para grabar')});
+}
+function enviarOtra(){
+  var tx=$('otraTxt').value.trim();
+  if(!tx&&!audioData&&!fotos.o){toast('Habla, escribe o manda una foto');return}
+  var d={action:'noprevista',texto:tx,audio:audioData,audioExt:audioExt,foto:fotos.o};
+  cerrar('mOtra');
+  enviar(d,true).then(function(r){
+    if(!r.ok)throw new Error(r.error);toast('✅ Registrado. ¡Gracias!');
+  }).catch(function(e){toast('❌ '+(e&&e.message||'No se envió'),4000)});
+}
+
+// ---------- arranque: pide sesión si es otro día ----------
 (function(){
-  var g=leerLocal('mto_actor');
-  if(g){try{var a=JSON.parse(g);ACTOR=a[0];COLOR=a[1];abrir(a[2])}catch(e){}}
+  var g=leerLocal('mto_sesion');
+  if(g){try{
+    var s=JSON.parse(g);
+    if(s.dia===hoyLocal()){ACTOR=s.actor;COLOR=s.color;TITULO=s.titulo;NOMBRE=s.nombre;abrir()}
+    else borrarLocal('mto_sesion');
+  }catch(e){}}
 })();
 </script>
 </body>
